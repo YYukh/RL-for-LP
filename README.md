@@ -37,4 +37,4 @@ pip install -r requirements.txt
 
 Данные и результаты передаются отдельно от Git. Для повторного использования кэша переносите папки целиком с сохранением времени изменения файлов до наносекунд. В папке признаков нужны и Parquet со значениями, и NPZ со статистиками.
 
-[Описание генератора](clmm_gen/README.md) · [Исследовательское предложение](docs/RL_for_LP_Research_Proposal_Yukhnovskiy.pdf)
+[Описание генератора](clmm_gen/README.md) · [Research Proposal](docs/RL_for_LP_Research_Proposal_Yukhnovskiy.pdf)
