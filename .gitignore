@@ -1,0 +1,14 @@
+output/
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+.cache/
+
+*.egg-info/
+build/
+dist/
+
+clm_gen/data/*.csv
+.ipynb_checkpoints/
+.env

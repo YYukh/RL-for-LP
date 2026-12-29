@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLMM RL Chartbook</title><script>__PLOTLY_JS__</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#282436;--muted:#787083;--line:#eee8f0;--blue:#342f87;--purple:#924e8a}*{box-sizing:border-box}body{margin:0;font:14px/1.5 "PT Sans","Trebuchet MS",-apple-system,sans-serif;background:var(--bg);color:var(--ink)}body:before{content:"";display:block;height:5px;background:linear-gradient(100deg,#312e87,#924e8a)}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.8px;font-weight:550;color:#312e87}h2{font-size:18px;letter-spacing:-.3px;font-weight:550;color:#312e87}.shell{max-width:1440px;margin:auto;padding:30px 38px 50px}.header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px;padding-bottom:8px}.tabs{display:flex;gap:24px;border-bottom:1px solid #e9dce8;margin-bottom:24px}.tab{background:none;border:0;padding:11px 2px 14px;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}.tab[aria-selected=true]{color:var(--blue);border-color:var(--blue)}.surface{background:var(--surface);border:1px solid #ebe3ed;border-radius:4px;padding:24px 26px;margin-bottom:18px}.section-head{display:flex;align-items:start;justify-content:space-between;gap:20px;margin-bottom:18px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.select{border:1px solid #e3dbe9;border-radius:6px;background:#fff;padding:7px 11px;color:var(--ink);font-size:12px;max-width:100%}.control-label,.check{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.check{cursor:pointer}.check input{accent-color:var(--blue)}.subtitle{font-size:12px;color:var(--muted);margin-top:8px}.pool-table-wrap{overflow:auto}.pool-table{border-collapse:collapse;width:100%;font-size:13px}.pool-table th{text-align:left;font-weight:500;font-size:11px;color:var(--muted);padding:12px 10px;border-bottom:1px solid #dfe4ed;white-space:nowrap}.pool-table td{padding:14px 10px;border-bottom:1px solid var(--line)}.pool-table tr:last-child td{border-bottom:0}.pool-table .numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.pool-table th:first-child,.pool-table td:first-child{padding-left:0}.pool-table th:last-child,.pool-table td:last-child{padding-right:0}.pool-table code{font-size:11px;color:var(--muted)}.plot{height:450px;min-width:0}.action-plot{height:350px}.plotly .modebar{opacity:.55}summary{cursor:pointer;color:var(--blue);font-weight:550}details .controls{margin-top:16px}.feature-table{max-height:520px;margin-top:12px}.feature-table th{position:sticky;top:0;background:#fff}#result-controls{margin-bottom:18px}.empty{padding:20px;color:var(--muted)}[hidden]{display:none!important}.swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--color)}@media(max-width:850px){.shell{padding:20px 16px}.surface{padding:20px 15px}.section-head{flex-wrap:wrap}.header h1{font-size:24px}.plot{height:400px}}@media(max-width:480px){.shell{padding:18px 10px}.surface{padding:17px 12px}.plot{height:370px}}
+#comparison h3{margin:18px 0 6px;font-size:14px}</style></head><body><main class="shell"><header class="header"><h1>CLMM RL Chartbook</h1></header>
+<nav class="tabs" role="tablist" aria-label="Разделы чартбука"><button class="tab" type="button" role="tab" data-tab="training" aria-selected="true">Обзор и обучение</button><button class="tab" type="button" role="tab" data-tab="results" aria-selected="false">Результаты</button></nav>
+<section id="training" role="tabpanel"><div id="comparison" class="surface" hidden><h2>Сравнение с τ-reset</h2><h3>Фиксированный τ</h3><div id="fixed-summary" class="pool-table-wrap"></div><p class="subtitle">Каждый результат сравнивается с τ-reset той же ширины на том же пуле.</p><h3>Адаптивный τ</h3><div id="adaptive-summary" class="pool-table-wrap"></div><p class="subtitle">На каждом пуле порог — лучший τ-reset из доступных агенту ширин, отдельно по доходности и Sharpe. Победа означает строгое превышение. Доля вне диапазона — среднее по сравнениям: в каждом считаются наблюдаемые рыночные шаги до действия агента.</p></div>
+<div class="surface"><details id="feature-details"><summary>Используемые признаки</summary><div class="controls"><label class="control-label">Модель<select id="feature-model" class="select"></select></label></div><p id="feature-count" class="subtitle"></p><div id="features" class="pool-table-wrap feature-table"></div></details></div>
+<div class="surface"><div class="section-head"><h2>Награда обучающих эпизодов</h2></div><div class="controls"><label class="control-label">Группа<select id="train-group" class="select"></select></label><label class="control-label">Алгоритм<select id="train-algo" class="select"></select></label><label class="control-label">Награда<select id="train-reward" class="select"></select></label><label class="check"><input type="checkbox" id="train-fixed">Hold/Reset</label></div><p class="subtitle" hidden id="no-reward-series">Для этого выбора нет видимых линий обучения. Включите Hold/Reset или измените фильтры.</p><div id="rewards" class="plot"></div></div></section>
+<section id="results" role="tabpanel" hidden><div class="surface"><div id="result-controls" class="controls"><label class="control-label">Пул<select id="pool" class="select"></select></label><label class="control-label">Алгоритм<select id="algorithm" class="select"></select></label><label class="control-label">Награда<select id="reward" class="select"></select></label><label class="check"><input type="checkbox" data-kind="tau">τ-reset</label><label class="check"><input type="checkbox" data-kind="fixed">Hold/Reset</label><label class="check"><input type="checkbox" data-kind="adaptive" checked>Adaptive τ</label></div><h2>Капитал стратегий</h2><div id="equity" class="plot"></div></div>
+<div class="surface"><div class="section-head"><h2>Действующий τ</h2></div><div id="actions" class="plot action-plot"></div></div><div class="surface"><div class="section-head"><h2>Метрики</h2></div><div id="metrics" class="pool-table-wrap"></div><p id="period" class="subtitle"></p></div></section></main>
+<script>
+(()=>{'use strict';const D=__DATA__,$=id=>document.getElementById(id), hidden=new Set();let timer;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,n=2)=>x===null||x===undefined||!Number.isFinite(+x)?'—':(+x).toLocaleString('ru-RU',{maximumFractionDigits:n,minimumFractionDigits:n});
+const percent=x=>x===null||x===undefined?'—':fmt(100*x)+'%';
+const layout=(y,x='Дата')=>({paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'PT Sans,Trebuchet MS,-apple-system,sans-serif',size:11,color:'#787083'},margin:{l:65,r:18,t:25,b:95},hovermode:'x unified',legend:{orientation:'h',y:-.22,x:0,groupclick:'togglegroup'},xaxis:{title:{text:x},type:x==='Дата'?'date':'linear',gridcolor:'#eee8f0',zeroline:false,automargin:true},yaxis:{title:{text:y},gridcolor:'#eee8f0',zeroline:false,automargin:true}});
+const draw=(id,traces,spec)=>Plotly.react($(id),traces,spec,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['select2d','lasso2d']});
+function options(id,rows,all){const el=$(id),old=el.value;el.innerHTML=(all?'<option value="ALL">Все</option>':'')+rows.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join('');if([...el.options].some(o=>o.value===old))el.value=old;}
+const algorithms=[...new Set(D.pools.flatMap(p=>p.series.map(s=>s.algorithm)).filter(Boolean))].sort();
+options('pool',D.pools.map(p=>({id:p.id,name:p.label})));options('algorithm',algorithms.map(a=>({id:a,name:a})),true);
+options('train-group',[...new Set(D.training.map(t=>t.group))].map(g=>({id:g,name:g})));
+options('train-algo',[...new Set(D.training.map(t=>t.algorithm))].sort().map(a=>({id:a,name:a})),true);
+const rewardOptions=[...new Set(D.training.map(t=>t.reward_type))].sort().map(r=>({id:r,name:r}));
+for(const id of ['train-reward','reward'])options(id,rewardOptions,true);
+function matchesReward(s,id){return !s.reward_type||$(id).value==='ALL'||s.reward_type===$(id).value;}
+function comparison(){
+ const records=D.comparison||[];$('comparison').hidden=!records.length;
+ for(const family of ['fixed','adaptive']){
+  const rows=records.filter(r=>r.family===family);
+  const headers=['Агент','Награда','Режим','Сравнений','Выше τ-reset по доходности','Выше τ-reset по Sharpe','Без RESET после открытия','Вне диапазона'];
+  $(family+'-summary').innerHTML='<table class="pool-table"><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+[r.algorithm,r.reward,r.mode,r.count,r.return_wins,r.sharpe_wins,r.zero_resets,percent(r.outside)].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ }
+}
+comparison();
+options('feature-model',D.training.map(t=>({id:t.id,name:t.group+' · '+t.name})));
+features();
+function training(){const rows=D.training.filter(t=>t.group===$('train-group').value&&(t.kind!=='fixed'||$('train-fixed').checked)&&matchesReward(t,'train-reward')&&($('train-algo').value==='ALL'||t.algorithm===$('train-algo').value));$('no-reward-series').hidden=rows.length>0;
+ const reward=[];for(const t of rows){const key=t.id;reward.push({x:t.episodes,y:t.reward,name:t.name+' · эпизод',legendgroup:key,showlegend:!t.average.some(v=>v!==null),mode:'lines',opacity:.25,line:{color:t.color,width:1.2}});if(t.average.some(v=>v!==null))reward.push({x:t.episodes,y:t.average,name:t.name+' · MA'+D.reward_window,legendgroup:key,mode:'lines',line:{color:t.color,width:2.5}});}
+ draw('rewards',reward,layout('Награда, пункты','Завершённый эпизод'));
+}
+function features(){const t=D.training.find(t=>t.id===$('feature-model').value);if(!t){$('features').textContent='Нет сохранённого описания признаков';$('feature-count').textContent='';return;}
+ $('feature-count').textContent=t.features.length+' входов · окна: '+Object.entries(t.options||{}).map(([k,v])=>k+'='+v).join(', ');
+ $('features').innerHTML='<table class="pool-table"><thead><tr><th>Группа</th><th>Имя</th><th>Смысл</th></tr></thead><tbody>'+t.features.map(r=>'<tr><td>'+esc(r[0])+'</td><td><code>'+esc(r[1])+'</code></td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table>';
+}
+const pool=()=>D.pools.find(p=>p.id===$('pool').value);
+const key=s=>pool().id+'|'+s.id;
+function eligible(){const enabled=new Set([...document.querySelectorAll('[data-kind]:checked')].map(e=>e.dataset.kind)),algorithm=$('algorithm').value;return pool().series.filter(s=>matchesReward(s,'reward')&&(!(s.kind in D.groups)||enabled.has(s.kind))&&(!s.algorithm||algorithm==='ALL'||s.algorithm===algorithm));}
+function visible(){return eligible().filter(s=>!hidden.has(key(s)));}
+const dash=s=>s.kind==='tau'?'dash':'solid';
+function results(){clearTimeout(timer);const rows=eligible(), equity=[],actions=[];
+ for(const s of rows){const shown=hidden.has(key(s))?'legendonly':true;const meta=s.id,group=s.id;
+ equity.push({x:s.x,y:s.y,name:s.name,mode:'lines',meta,legendgroup:group,visible:shown,line:{color:s.color,width:s.algorithm?2.4:1.5,dash:dash(s)},hovertemplate:'%{x}<br>Капитал / начальный: %{y:.4f}<extra>%{fullData.name}</extra>'});
+ if(s.kind!=='spot'){actions.push({x:s.actions.x,y:s.actions.y,name:s.name,mode:'lines',meta,legendgroup:group,visible:shown,line:{color:s.color,width:s.algorithm?2:1.5,dash:dash(s),shape:'hv'}});if(s.algorithm)actions.push({x:s.actions.resets_x,y:s.actions.resets_y,name:s.name+' · RESET',mode:'markers',meta,legendgroup:group,showlegend:false,visible:shown,marker:{color:s.color,size:5,symbol:'circle-open'}});}}
+ const a=layout('Капитал / начальный капитал'),b=layout('τ');const values=[...new Set(rows.flatMap(s=>s.actions.y).filter(x=>x!==null))].sort((a,b)=>a-b);b.yaxis.tickvals=values;b.yaxis.tickmode='array';
+ Promise.all([draw('equity',equity,a),draw('actions',actions,b)]).then(()=>{wire('equity');wire('actions');});metrics();
+}
+function metrics(){const rows=visible(),hour=rows.every(s=>s.step_seconds===3600);const columns=['Стратегия','Доходность','Конечный капитал, $','Sharpe · годовой','Max drawdown','CVaR 97,5% · '+(hour?'час':'шаг'),'Accumulated Fees, $','RESET'];
+ $('metrics').innerHTML='<table class="pool-table"><thead><tr>'+columns.map((c,i)=>'<th class="'+(i?'numeric':'')+'">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(s=>{const m=s.metrics;return '<tr data-series="'+esc(s.id)+'"><td><span class="swatch" style="--color:'+s.color+'"></span>'+esc(s.name)+'</td>'+[percent(m.accumulated_return),fmt(m.terminal_capital,0),fmt(m.sharpe),percent(m.max_drawdown),percent(m.cvar_975),fmt(m.accumulated_fees,0),fmt(m.resets,0)].map(v=>'<td class="numeric">'+v+'</td>').join('')+'</tr>';}).join('')+'</tbody></table>'+(rows.length?'':'<p class="empty">Все стратегии скрыты</p>');
+ const s=pool().series[0];$('period').textContent=s?'Период: '+s.start.slice(0,10)+' — '+s.end.slice(0,10):'';
+}
+function wire(id){const graph=$(id);if(graph._rlWired)return;graph._rlWired=true;
+ graph.on('plotly_legendclick',e=>{clearTimeout(timer);const s=eligible().find(s=>s.id===graph.data[e.curveNumber].meta);if(s)timer=setTimeout(()=>{const k=key(s);hidden.has(k)?hidden.delete(k):hidden.add(k);results();},320);return false;});
+ graph.on('plotly_legenddoubleclick',e=>{clearTimeout(timer);const id=graph.data[e.curveNumber].meta,rows=eligible(),only=visible().length===1&&visible()[0].id===id;for(const s of rows){if(only||s.id===id)hidden.delete(key(s));else hidden.add(key(s));}results();return false;});
+}
+for(const id of ['pool','algorithm','reward'])$(id).addEventListener('change',results);
+for(const box of document.querySelectorAll('[data-kind]'))box.addEventListener('change',results);
+for(const id of ['train-group','train-algo','train-reward','train-fixed'])$(id).addEventListener('change',()=>{
+ if(id!=='train-fixed'&&$('train-algo').value!=='ALL'){
+  const models=D.training.filter(t=>t.group===$('train-group').value&&t.algorithm===$('train-algo').value&&matchesReward(t,'train-reward'));
+  if(models.length&&models.every(t=>t.kind==='fixed'))$('train-fixed').checked=true;
+ }
+ training();
+});$('feature-model').addEventListener('change',features);
+for(const tab of document.querySelectorAll('[data-tab]'))tab.addEventListener('click',()=>{for(const t of document.querySelectorAll('[data-tab]')){const active=t===tab;t.setAttribute('aria-selected',active);$(t.dataset.tab).hidden=!active;}for(const id of ['rewards','equity','actions'])if(!$(id).closest('[hidden]'))Plotly.Plots.resize($(id));});
+training();results();window.CLMMReport={visible,eligible,render:results,data:D};
+})();
+</script></body></html>

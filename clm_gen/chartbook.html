@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLM Generator Chartbook</title>
+<script>__PLOTLY_JS__</script>
+<style>
+
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#282436;--muted:#787083;--line:#eee8f0;--blue:#342f87;--green:#447e79;--purple:#924e8a;--orange:#bb895b}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,svg [tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button{color:inherit}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.8px;font-weight:550}h2{font-size:18px;letter-spacing:-.3px;font-weight:550}h3{font-size:14px;font-weight:550}small{font-size:12px}.shell{max-width:1440px;margin:auto;padding:30px 38px 50px}.header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}.tabs{display:flex;gap:24px;border-bottom:1px solid #dfe4ed;margin-bottom:24px}.tab{background:none;border:0;padding:11px 2px 14px;color:var(--muted);border-bottom:2px solid transparent;font-weight:500}.tab[aria-selected=true]{color:var(--ink);border-color:var(--blue)}.tab small{font-size:11px;margin-left:6px;color:var(--muted)}.surface{background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 28px #25304404;border-radius:10px;padding:24px 26px;margin-bottom:18px}.section-head{display:flex;align-items:start;justify-content:space-between;gap:20px;margin-bottom:18px}.subtitle{font-size:12px;color:var(--muted);margin-top:5px;max-width:850px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.segment{display:flex;gap:2px;background:#f0f3f7;border-radius:6px;padding:3px}.segment button{border:0;border-radius:4px;background:none;padding:6px 12px;color:var(--muted);font-size:12px}.segment button.active{background:#fff;color:var(--ink);box-shadow:0 1px 5px #25304412}.select{border:1px solid #dce2ec;border-radius:6px;background:#fff;padding:7px 11px;color:var(--ink);font-size:12px}.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend button{border:0;background:none;padding:0;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)}.legend button.off{opacity:.35}.swatch{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--color,var(--blue));flex-shrink:0}.line-key{display:inline-block;width:20px;border-top:2px solid var(--ink);vertical-align:middle;margin-right:6px}.line-key.dashed{border-top-style:dashed}.band-key{display:inline-block;background:#dfe8fa;width:22px;height:8px;border-radius:5px;vertical-align:middle;margin-right:6px}.section-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.chart{width:100%;position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}.chart svg text{font-family:inherit;fill:var(--muted);font-size:11px}.chart .pool-label{fill:var(--ink);font-size:12px;font-weight:500}.chart .pool-secondary{fill:var(--muted);font-size:10px}.chart .grid-line{stroke:var(--line);stroke-width:1}.chart .ref-line{stroke:#8b96a8;stroke-width:1;stroke-dasharray:4 5}.chart .hit{cursor:crosshair}.metric-controls{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.pool-strip{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 16px}.pool-chip{border:1px solid transparent;background:transparent;padding:5px 8px;border-radius:5px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.pool-chip.active{background:#f1f4fa;color:var(--ink);border-color:#e2e8f1}.tau-button{min-width:34px}.tau-caption{font-size:12px;color:var(--muted);margin-right:7px}.check{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);cursor:pointer}.check input{accent-color:var(--blue)}.tau-legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;margin:10px 0 12px}.tau-legend span{display:inline-flex;gap:6px;align-items:center}.view-tools{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.tooltip{position:fixed;z-index:10;pointer-events:none;background:#253044;color:#f4f6fb;border-radius:7px;padding:11px 13px;box-shadow:0 4px 20px #14243c22;font-size:12px;line-height:1.65;max-width:330px}.tooltip strong{font-weight:550;display:block;color:#fff;margin-bottom:3px}.tooltip .muted{color:#bdc8da;font-size:11px}.tooltip .tip-row{display:flex;gap:25px;justify-content:space-between}.tooltip b{font-weight:500;font-variant-numeric:tabular-nums}[hidden]{display:none!important}
+.pool-table-wrap{overflow-x:auto}.pool-table{border-collapse:collapse;width:100%;font-size:13px}.pool-table th{text-align:left;font-weight:500;font-size:11px;color:var(--muted);padding:12px 10px;border-bottom:1px solid #dfe4ed}.pool-table td{padding:14px 10px;border-bottom:1px solid var(--line)}.pool-table tr:last-child td{border-bottom:0}.pool-table .numeric{text-align:right;font-variant-numeric:tabular-nums}.pool-table code{font-size:11px;color:var(--muted);white-space:nowrap}.pool-table .identifier{font-weight:550}.pool-table th:first-child,.pool-table td:first-child{padding-left:0}.pool-table th:last-child,.pool-table td:last-child{padding-right:0}
+body{font-family:"PT Sans","Trebuchet MS",-apple-system,sans-serif}body:before{content:"";display:block;height:5px;background:linear-gradient(100deg,#312e87,#924e8a)}h1,h2{color:#312e87}.brand-heading{display:flex;align-items:center;gap:17px}.brand-mark{width:36px;height:42px;object-fit:contain;align-self:start;margin-top:5px}.header{padding-bottom:8px}.surface{border-color:#ebe3ed;border-radius:4px;box-shadow:none}.tabs{border-color:#e9dce8}.tab[aria-selected=true]{color:#342f87}.segment{background:#f5f0f6}.segment button.active{color:#342f87;box-shadow:0 1px 4px #342f870c}.pool-chip.active{background:#f4eff7;border-color:#e8deed}.band-key{background:#e3daee}.tooltip{background:#342b4c}.tooltip .muted{color:#d8cce2}.jump-colors>span{display:inline-flex;align-items:center;gap:6px}.jump-colors .normal-key{--color:#342f87}.jump-colors .jump-key{--color:#c47d9c}.jump-subhead{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:15px}.select{border-color:#e3dbe9}.chart svg text{fill:#787083}
+.detail-grid{display:grid;gap:22px}.detail-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.detail-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-grid.single{grid-template-columns:1fr}.detail-panel{min-width:0}.detail-panel h3{margin-bottom:4px;color:#342f87}.detail-panel .detail-unit{min-height:18px;font-size:10px;color:var(--muted);margin-bottom:4px}.detail-values{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding-left:4px;margin-top:4px}.detail-values b{font-weight:550;color:var(--ink)}.detail-empty{height:260px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;background:#faf8fb;text-align:center;padding:18px}.detail-legend{margin-top:16px}.train-key{border-color:#a79caf!important}.synthetic-mean-key{border-color:#924e8a!important}.summary-controls{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.summary-table tr.average-row td{background:#f7f2f8;font-weight:550}.summary-table thead tr:first-child th:not(:first-child){text-align:center}.summary-table thead tr:nth-child(2) th{font-size:10px}.summary-table td{padding:11px 8px;font-size:12px}.summary-table td small{font-size:10px;color:var(--muted)}
+@media(max-width:1000px){.detail-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.detail-grid.three{grid-template-columns:1fr}}
+@media(max-width:560px){.detail-grid.four{grid-template-columns:1fr}}
+@media(max-width:850px){.shell{padding:20px 16px}.surface{padding:20px 15px}.header{align-items:start}.section-head{flex-wrap:wrap}.tabs{gap:18px}.header h1{font-size:24px}.legend{gap:12px}}
+@media(max-width:480px){.shell{padding:18px 10px}.header{flex-wrap:wrap;gap:12px}.surface{padding:17px 12px}.tab small{display:none}.section-head{gap:12px}.segment button{padding:6px 9px}.pool-strip{gap:1px}.pool-chip{padding:5px}.legend{gap:10px}}
+
+.detail-plot{height:260px;min-width:0}.equity-plot{height:440px}.overview-plot{height:390px}.jump-plot{height:480px}.control-label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.plotly .modebar{opacity:.55}.hidden{display:none!important}.detail-panel h3{margin-bottom:4px}.detail-values{padding:0;margin-top:8px}.detail-values span{white-space:nowrap}.detail-grid.single .detail-plot{height:330px}.section-foot{border-top:0;padding-top:6px}.summary-wrap{overflow-x:auto}.summary-wrap .pool-table th,.summary-wrap .pool-table td{text-align:right}.summary-wrap .pool-table th:first-child,.summary-wrap .pool-table td:first-child{text-align:left}.header .controls{gap:12px}#quality-summary .pool-table td:first-child{color:#342f87}.chart-empty{height:230px;display:grid;place-items:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="header">
+  <h1>CLM Generator Chartbook</h1>
+  <div class="controls">
+    <label class="control-label">Актив<select id="asset" class="select"><option value="ALL">ETH + BTC</option><option>ETH</option><option>BTC</option></select></label>
+    <label class="control-label">Комиссия<select id="fee" class="select"><option value="ALL">Все комиссии</option></select></label>
+    <label class="control-label">TVL<select id="tvl" class="select"><option value="ALL">Все TVL</option></select></label>
+  </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Разделы чартбука">
+  <button class="tab" type="button" data-tab="quality" aria-selected="true">Генератор <small>качество данных</small></button>
+  <button class="tab" type="button" data-tab="strategy" aria-selected="false">τ-reset <small>капитал и распределения</small></button>
+  <button class="tab" type="button" data-tab="jumps" aria-selected="false">Jump-сценарии <small>разнообразие движений</small></button>
+  <button class="tab" type="button" data-tab="sources" aria-selected="false">Источники <small>пулы исследования</small></button>
+</nav>
+<section id="quality" role="tabpanel">
+  <div class="surface">
+    <div class="section-head">
+      <h2>Распределения метрик генератора</h2>
+    </div>
+    <div id="quality-grid" class="detail-grid four"></div>
+    <div class="section-foot"><div class="legend">
+      <span><span class="band-key"></span>Синтетические сценарии</span>
+      <span><span class="line-key"></span>История · validation</span>
+      <span><span class="line-key dashed train-key"></span>Исторический train</span>
+      <span><span class="line-key dashed synthetic-mean-key"></span>Среднее синтетики</span>
+    </div></div>
+  </div>
+  <div class="surface">
+    <div class="section-head"><h2>Насколько синтетика близка к истории</h2></div>
+    <div id="quality-legend" class="legend"></div>
+    <div id="gaps" class="overview-plot"></div>
+    <div class="section-foot"><div class="legend"><span><span class="line-key dashed"></span>История</span><span>● Среднее синтетики</span><span><span class="band-key"></span>95% синтетических батчей</span></div></div>
+  </div>
+  <div class="surface summary-wrap" id="quality-summary"></div>
+</section>
+<section id="strategy" role="tabpanel" hidden>
+  <div class="surface">
+    <div class="section-head">
+      <div><h2>Капитал стратегии</h2><p id="strategy-caption" class="subtitle"></p></div>
+      <div class="controls"><select id="scope" class="select" aria-label="Сравнение бэктестов"><option value="weekly">Сравнение с историей</option><option value="annual">Годовые синтетические траектории</option></select><select id="tau" class="select" aria-label="Ширина τ-reset"></select></div>
+    </div>
+    <div class="view-tools">
+      <div class="legend"><span id="equity-history-key"><span class="line-key"></span>Среднее истории</span><span><span class="line-key dashed"></span>Среднее синтетики</span></div>
+      <label class="check"><input id="show-paths" type="checkbox" checked>Примеры синтетических бэктестов · <span id="path-count"></span></label>
+    </div>
+    <div id="equity" class="equity-plot"></div>
+  </div>
+  <div class="surface">
+    <div class="section-head"><h2>Распределения результатов τ-reset</h2><label class="check"><input id="all-taus" type="checkbox">Сравнить все τ</label></div>
+    <div id="strategy-grid" class="detail-grid four"></div>
+    <div class="section-foot"><div class="legend"><span><span class="band-key"></span>Синтетические сценарии</span><span id="strategy-history-key"><span class="line-key"></span>Исторический бэктест</span><span><span class="line-key dashed synthetic-mean-key"></span>Среднее синтетики</span></div></div>
+  </div>
+  <div class="surface summary-wrap" id="strategy-summary"></div>
+</section>
+<section id="jumps" role="tabpanel" hidden>
+  <div class="surface">
+    <div class="section-head"><h2>Jump-сценарии</h2><label class="check"><input id="jump-log" type="checkbox" checked>Логарифмическая шкала плотности</label></div>
+    <div id="jump-plot" class="jump-plot"></div>
+  </div>
+</section>
+<section id="sources" role="tabpanel" hidden>
+  <div class="surface"><div class="section-head"><h2>Пулы исследования</h2></div><div id="source-table" class="pool-table-wrap"></div></div>
+</section>
+</main>
+<script>
+(()=>{
+const D=__CHARTBOOK_DATA__,C=D.colors;
+const ink='#332d3f',trainColor='#a79caf',rose='#c47d9c';
+const qualityFields=['daily_volume_tvl','daily_fee_growth','median_liquidity_base','daily_volume_tvl_cv'];
+const strategyFields=['accumulated_return','sharpe','max_drawdown','cvar_975'];
+const strategyColors=['#342f87','#447e79','#bb895b','#924e8a'];
+const groupColors=['#4b70c8','#47949f','#9983bf','#c2904b','#b97464'];
+const titles={daily_volume_tvl:'Объём / TVL',daily_fee_growth:'Fee growth',median_liquidity_base:'Активная L',daily_volume_tvl_cv:'CV оборота',accumulated_return:'Доходность',sharpe:'Sharpe',max_drawdown:'Max drawdown',cvar_975:'CVaR 97,5%'};
+const units={daily_volume_tvl:'в сутки',daily_fee_growth:'token1 / L в сутки',median_liquidity_base:'на $1 млн TVL',daily_volume_tvl_cv:'безразмерный показатель',accumulated_return:'%',sharpe:'безразмерный показатель',max_drawdown:'%',cvar_975:'% / час'};
+const scale=f=>strategyFields.includes(f)&&f!=='sharpe'?100:1;
+const fmt=(x,d=3)=>x===null||x===undefined||!Number.isFinite(+x)?'—':(Math.abs(+x)>0&&Math.abs(+x)<.001?(+x).toExponential(2):(+x).toLocaleString('ru-RU',{maximumFractionDigits:d}));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),select=id=>$(id).value;
+const groupName=(asset,fee)=>asset+' · '+fmt(fee/10000,2)+'%';
+const classes=[...new Map(D.sources.map(r=>[r.asset+':'+r.fee_bps,{asset:r.asset,fee:+r.fee_bps}])).values()].sort((a,b)=>a.asset.localeCompare(b.asset)||a.fee-b.fee);
+const groupColor=(asset,fee)=>groupColors[classes.findIndex(r=>r.asset===asset&&r.fee===+fee)%groupColors.length];
+const rgba=(hex,alpha)=>'rgba('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',')+','+alpha+')';
+const layout=(extra={})=>({paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'PT Sans,Trebuchet MS,-apple-system,sans-serif',size:11,color:'#787083'},margin:{l:47,r:14,t:18,b:52},legend:{orientation:'h',y:1.04,x:0,font:{size:11}},xaxis:{gridcolor:'#eee8f0',zeroline:false,automargin:true},yaxis:{gridcolor:'#eee8f0',zeroline:false,automargin:true},...extra});
+const draw=(id,traces,extra={})=>{const spec=layout(extra);for(const axis of ['xaxis','yaxis']){if(typeof spec[axis]?.title==='string')spec[axis].title={text:spec[axis].title};spec[axis].automargin=true;}return Plotly.react(id,traces,spec,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['select2d','lasso2d']});};
+function accepts(r){return (select('asset')==='ALL'||r.asset===select('asset'))&&(select('fee')==='ALL'||+r.fee_bps===+select('fee'))&&((r.series==='historical'&&!r.scope)||r.cohort==='historical'||select('tvl')==='ALL'||+r.tvl===+select('tvl'));}
+function weightCells(rows){
+  if(!rows.length)return [];
+  const sourceCount={},sourceN={},feeCounts={},assetCounts={};
+  for(const r of rows){const key=r.asset+':'+r.fee_bps;sourceCount[key]??=new Set();if(r.series==='historical'||r.cohort==='historical')sourceCount[key].add(r.source_pool||'');sourceN[key]=(sourceN[key]||0)+1;}
+  for(const p of D.sources){const key=p.asset+':'+p.fee_bps;feeCounts[key]=(feeCounts[key]||0)+1;assetCounts[p.asset]=(assetCounts[p.asset]||0)+1;}
+  const weights=rows.map(r=>{const key=r.asset+':'+r.fee_bps,base=(D.settings.asset_weights[r.asset]||0)*feeCounts[key]/assetCounts[r.asset];return base/((r.series==='historical'||r.cohort==='historical')?sourceCount[key].size:sourceN[key]);});
+  const sum=weights.reduce((a,b)=>a+b,0);return rows.map((r,i)=>({r,w:weights[i]/sum}));
+}
+function distribution(rows,field){
+  const cells=weightCells(rows.filter(r=>r.metrics[field])),x=[],w=[];let mean=0;
+  for(const {r,w:mass}of cells){const m=r.metrics[field];mean+=mass*m.mean;for(const value of m.values){x.push(value);w.push(mass/m.values.length);}}
+  return {x,w,mean,n:cells.reduce((a,{r})=>a+r.metrics[field].n,0)};
+}
+function displayed(d,field){const k=scale(field);return {...d,x:d.x.map(v=>v*k),mean:d.mean*k};}
+function quantile(d,q){if(!d.x.length)return null;const order=d.x.map((x,i)=>[x,d.w[i]]).sort((a,b)=>a[0]-b[0]);let mass=0;for(const [x,w]of order){mass+=w;if(mass>=q)return x;}return order.at(-1)[0];}
+function metricPlot(id,rows,field,color,training=[]){
+  const real=displayed(distribution(rows.filter(r=>r.series==='historical'),field),field);
+  const syn=displayed(distribution(rows.filter(r=>r.series==='synthetic'),field),field);
+  const train=displayed(distribution(training,field),field),values=[...syn.x];
+  if(real.x.length)values.push(real.mean);if(train.x.length)values.push(train.mean);
+  if(!values.length){draw(id,[],{annotations:[{text:'Недостаточно данных',showarrow:false,x:.5,y:.5,xref:'paper',yref:'paper'}]});$(id+'-values').textContent='';return;}
+  let low=Math.min(...values),high=Math.max(...values),pad=Math.max((high-low)*.06,Math.abs(syn.mean)*.01,1e-10);low-=pad;high+=pad;
+  const bins=field==='daily_volume_tvl'||strategyFields.includes(field)?8:12,width=(high-low)/bins,centers=Array.from({length:bins},(_,i)=>low+(i+.5)*width),probability=new Array(bins).fill(0);
+  syn.x.forEach((value,i)=>probability[Math.max(0,Math.min(bins-1,Math.floor((value-low)/width)))]+=syn.w[i]);
+  const traces=syn.x.length?[{x:centers,y:probability,type:'bar',marker:{color},opacity:.32,width:width*.95,showlegend:false,hovertemplate:'%{x:.5g}<br>Доля сценариев: %{y:.1%}<extra>Синтетика</extra>'}]:[];
+  const marks=[];
+  if(real.x.length)marks.push({value:real.mean,color:ink,dash:'solid'});
+  if(train.x.length)marks.push({value:train.mean,color:trainColor,dash:'dot'});
+  if(syn.x.length)marks.push({value:syn.mean,color:strategyFields.includes(field)?color:'#924e8a',dash:'dash'});
+  draw(id,traces,{barmode:'overlay',xaxis:{title:units[field],range:[low,high],gridcolor:'#eee8f0',zeroline:false,exponentformat:'power'},yaxis:{title:'Доля сценариев',tickformat:'.0%',gridcolor:'#eee8f0',rangemode:'tozero'},shapes:marks.map(m=>({type:'line',x0:m.value,x1:m.value,yref:'paper',y0:0,y1:1,line:{color:m.color,dash:m.dash,width:2}}))});
+  $(id+'-values').innerHTML=[real.x.length?'<span>Ист. <b>'+fmt(real.mean)+'</b></span>':'',syn.x.length?'<span>Синт. <b>'+fmt(syn.mean)+'</b></span>':'',train.x.length?'<span>Train <b>'+fmt(train.mean)+'</b></span>':''].join('');
+}
+function quality(){
+  const rows=D.quality.filter(accepts),training=(D.quality_train||[]).filter(accepts);
+  qualityFields.forEach((field,i)=>metricPlot('q'+i,rows,field,C[i],training));
+  const groups=[{label:'В среднем',rows},...classes.filter(g=>(select('asset')==='ALL'||g.asset===select('asset'))&&(select('fee')==='ALL'||g.fee===+select('fee'))).map(g=>({label:groupName(g.asset,g.fee),rows:rows.filter(r=>r.asset===g.asset&&+r.fee_bps===g.fee)}))];
+  const traces=[];
+  qualityFields.forEach((field,i)=>{
+    const x=[],y=[],intervalX=[],intervalY=[],custom=[];
+    groups.forEach((g,j)=>{const a=distribution(g.rows.filter(r=>r.series==='historical'),field),b=distribution(g.rows.filter(r=>r.series==='synthetic'),field);if(!a.x.length||!b.x.length||a.mean<=0)return;const mean=100*(b.mean/a.mean-1),lo=100*(quantile(b,.025)/a.mean-1),hi=100*(quantile(b,.975)/a.mean-1);x.push(mean);y.push(j+(i-1.5)*.12);intervalX.push(lo,hi,null);intervalY.push(j+(i-1.5)*.12,j+(i-1.5)*.12,null);custom.push([g.label,a.mean,b.mean]);});
+    traces.push({x:intervalX,y:intervalY,type:'scatter',mode:'lines',line:{color:rgba(C[i],.28),width:4},showlegend:false,hoverinfo:'skip'});
+    traces.push({x,y,type:'scatter',mode:'markers',name:titles[field],marker:{color:C[i],size:7},customdata:custom,hovertemplate:'%{customdata[0]}<br>'+titles[field]+'<br>История: %{customdata[1]:.5g}<br>Синтетика: %{customdata[2]:.5g}<br>Отклонение: %{x:.1f}%<extra></extra>'});
+  });
+  draw('gaps',traces,{margin:{l:125,r:25,t:12,b:48},showlegend:false,xaxis:{title:'Отклонение синтетики от истории, %',gridcolor:'#eee8f0',zeroline:true,zerolinecolor:'#8b96a8',zerolinewidth:1},yaxis:{tickvals:groups.map((_,i)=>i),ticktext:groups.map(g=>g.label),autorange:'reversed',gridcolor:'#eee8f0',zeroline:false}});
+  const head='<tr><th>Метрика</th><th>Train</th><th>История · validation</th><th>Синтетика</th><th>Отклонение</th></tr>';
+  const body=qualityFields.map(field=>{const t=distribution(training,field),a=distribution(rows.filter(r=>r.series==='historical'),field),b=distribution(rows.filter(r=>r.series==='synthetic'),field);return '<tr><td>'+titles[field]+'</td><td>'+fmt(t.x.length?t.mean:null)+'</td><td>'+fmt(a.x.length?a.mean:null)+'</td><td>'+fmt(b.x.length?b.mean:null)+'</td><td>'+fmt(a.x.length&&b.x.length&&a.mean?100*(b.mean/a.mean-1):null,1)+'%</td></tr>';}).join('');
+  $('quality-summary').innerHTML='<table class="pool-table">'+head+body+'</table>';
+}
+function boxMetrics(id,rows,field,color){
+  const traces=[];
+  for(const t of D.settings.taus){const part=rows.filter(r=>+r.tau===t);for(const series of ['historical','synthetic']){const d=displayed(distribution(part.filter(r=>r.series===series),field),field);if(!d.x.length)continue;const historical=series==='historical';traces.push({type:'box',x:[String(t)],q1:[quantile(d,.25)],median:[quantile(d,.5)],q3:[quantile(d,.75)],lowerfence:[quantile(d,.025)],upperfence:[quantile(d,.975)],mean:[d.mean],boxmean:true,name:historical?'История':'Синтетика',legendgroup:series,offsetgroup:series,line:{color:historical?ink:color},fillcolor:historical?'rgba(51,45,63,.07)':rgba(color,.25),showlegend:t===D.settings.taus[0]});}}
+  draw(id,traces,{boxmode:'group',margin:{l:47,r:14,t:25,b:52},xaxis:{title:'τ',type:'category'},yaxis:{title:units[field],gridcolor:'#eee8f0'}});$(id+'-values').textContent='';
+}
+function strategy(){
+  const scope=select('scope'),tau=+select('tau'),allRows=D.strategies.filter(r=>accepts(r)&&r.scope===scope),rows=allRows.filter(r=>+r.tau===tau),curves=D.curves.filter(r=>accepts(r)&&r.scope===scope&&+r.tau===tau),traces=[];
+  const groups=classes.filter(g=>curves.some(r=>r.asset===g.asset&&+r.fee_bps===g.fee));
+  const limit=20;let examplesShown=0;
+  for(const g of groups){
+    const color=groupColor(g.asset,g.fee),key=g.asset+':'+g.fee,name=groupName(g.asset,g.fee),part=curves.filter(r=>r.asset===g.asset&&+r.fee_bps===g.fee);let hasLegend=false;
+    for(const series of ['historical','synthetic']){
+      const cells=weightCells(part.filter(r=>r.series===series));if(!cells.length)continue;
+      const nav=new Array(cells[0].r.mean.length).fill(0);for(const {r,w}of cells)r.mean.forEach((v,j)=>nav[j]+=v*w);
+      if(series==='synthetic'){
+        const samples=cells.slice().sort((a,b)=>a.r.tvl-b.r.tvl).flatMap(({r})=>r.samples),n=Math.min(limit,samples.length);examplesShown+=n;
+        if($('show-paths').checked)for(let i=0;i<n;i++){const sample=samples[n===1?0:Math.round(i*(samples.length-1)/(n-1))],x=sample.map((_,j)=>j/(sample.length-1)*100);traces.push({x,y:sample,type:'scatter',mode:'lines',line:{color,width:1.1},opacity:.35,showlegend:false,legendgroup:key,hovertemplate:name+' · отдельная синтетическая траектория<br>%{x:.1f}% горизонта<br>Капитал: %{y:.4f}×<extra></extra>'});}
+      }
+      traces.push({x:nav.map((_,j)=>j/(nav.length-1)*100),y:nav,type:'scatter',mode:'lines',name,legendgroup:key,showlegend:!hasLegend,line:{color,dash:series==='historical'?'solid':'dash',width:series==='historical'?2.4:2.2},hovertemplate:name+' · '+(series==='historical'?'среднее истории':'среднее синтетики')+'<br>%{x:.1f}% горизонта<br>Капитал: %{y:.4f}×<extra></extra>'});hasLegend=true;
+    }
+  }
+  $('path-count').textContent=examplesShown;
+  draw('equity',traces,{margin:{l:62,r:20,t:52,b:52},legend:{orientation:'h',y:1.15,x:0,groupclick:'togglegroup'},xaxis:{title:'Доля сравниваемого горизонта, %',gridcolor:'#eee8f0',range:[0,100]},yaxis:{title:'Капитал / начальный капитал',gridcolor:'#eee8f0'},shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:1,y1:1,line:{color:'#8b96a8',dash:'dot',width:1}}]});
+  $('equity-history-key').hidden=$('strategy-history-key').hidden=scope==='annual';
+  $('strategy-caption').textContent=scope==='annual'?'Синтетические траектории · '+fmt(D.settings.dataset_steps,0)+' часовых шагов.':'Непрерывные исторические и синтетические отрезки · одинаковый начальный капитал.';
+  strategyFields.forEach((field,i)=>{$('s'+i+'-title').style.color=strategyColors[i];if($('all-taus').checked)boxMetrics('s'+i,allRows,field,strategyColors[i]);else metricPlot('s'+i,rows,field,strategyColors[i]);});
+  const head='<tr><th>τ</th>'+strategyFields.flatMap(f=>['<th>'+titles[f]+' · история</th>','<th>'+titles[f]+' · синтетика</th>']).join('')+'</tr>';
+  const body=D.settings.taus.map(t=>'<tr><td>'+t+'</td>'+strategyFields.flatMap(f=>['historical','synthetic'].map(series=>{const d=displayed(distribution(allRows.filter(r=>+r.tau===t&&r.series===series),f),f);return '<td>'+fmt(d.x.length?d.mean:null)+'</td>';})).join('')+'</tr>').join('');
+  $('strategy-summary').innerHTML='<table class="pool-table">'+head+body+'</table>';
+}
+function jumps(){
+  const traces=[];let ymax=0;
+  for(const [cohort,name,color]of [['ordinary','Обычные сценарии','#342f87'],['jump','Jump-сценарии',rose],['historical','История','#447e79']]){
+    const cells=weightCells(D.returns.filter(r=>(select('asset')==='ALL'||r.asset===select('asset'))&&(select('fee')==='ALL'||+r.fee_bps===+select('fee'))&&r.cohort===cohort));if(!cells.length)continue;
+    const width=Math.max(...cells.map(({r})=>r.width)),low=Math.floor(Math.min(...cells.map(({r})=>r.x[0]-r.width/2))/width)*width,high=Math.max(...cells.map(({r})=>r.x.at(-1)+r.width/2)),n=Math.max(1,Math.ceil((high-low)/width)),bars=new Array(n).fill(0),centers=bars.map((_,i)=>low+(i+.5)*width);
+    for(const {r,w}of cells)r.x.forEach((value,i)=>{const k=Math.max(0,Math.min(n-1,Math.floor((value-low)/width)));bars[k]+=r.bars[i]*r.width*w/width;});
+    ymax=Math.max(ymax,...bars);traces.push({x:centers,y:bars,type:'bar',name,legendgroup:cohort,showlegend:false,marker:{color},opacity:.23,width:width*.96,hovertemplate:'%{x:.2f}σ<br>Плотность: %{y:.4g}<extra>'+name+'</extra>'});
+    const a=Math.min(...cells.map(({r})=>r.line_x[0])),b=Math.max(...cells.map(({r})=>r.line_x.at(-1))),x=Array.from({length:1600},(_,i)=>a+(b-a)*i/1599),y=x.map(value=>cells.reduce((sum,{r,w})=>{const grid=r.line_x;if(value<grid[0]||value>grid.at(-1))return sum;let l=0,h=grid.length-1;while(h-l>1){const m=(l+h)>>1;if(grid[m]<=value)l=m;else h=m;}const q=(value-grid[l])/(grid[h]-grid[l]);return sum+w*((1-q)*r.line_y[l]+q*r.line_y[h]);},0));
+    ymax=Math.max(ymax,...y);traces.push({x,y:y.map(v=>Math.max(Number.MIN_VALUE,v)),type:'scatter',mode:'lines',name,legendgroup:cohort,line:{color,width:2.5,shape:'spline',smoothing:.6},connectgaps:true,hovertemplate:'%{x:.2f}σ<br>Плотность: %{y:.4g}<extra>'+name+'</extra>'});
+  }
+  const logarithmic=$('jump-log').checked;
+  draw('jump-plot',traces,{barmode:'overlay',margin:{l:62,r:18,t:55,b:55},legend:{orientation:'h',y:1.12,x:0},xaxis:{title:'Часовая доходность close → close / σ часа из train',gridcolor:'#eee8f0'},yaxis:{title:logarithmic?'Плотность · log':'Плотность',type:logarithmic?'log':'linear',range:logarithmic?[-6,Math.log10(Math.max(ymax,1e-5)*1.2)]:[0,ymax*1.12],gridcolor:'#eee8f0'}});
+}
+function date(value){if(!value)return '—';const s=String(value);return s.slice(0,10).split('-').reverse().join('.')+' '+s.slice(11,16);}
+function sources(){
+  const head='<tr><th>Источник</th><th>Пара</th><th>Сеть</th><th class="numeric">Комиссия</th><th class="numeric">TVL, млн USD</th><th>Начало, UTC</th><th>Конец, UTC</th><th>Адрес</th></tr>';
+  const body=D.sources.map(r=>'<tr><td class="identifier">'+esc(r.code)+'</td><td>'+esc(r.risk_first===false?r.symbol1+'/'+r.symbol0:r.symbol0+'/'+r.symbol1)+'</td><td>'+esc({ethereum:'Ethereum',arbitrum:'Arbitrum',base:'Base'}[r.chain]||r.chain)+'</td><td class="numeric">'+fmt(r.fee_bps/10000,2)+'%</td><td class="numeric">'+fmt(r.tvl_usd/1e6,2)+'</td><td>'+date(r.start)+'</td><td>'+date(r.end)+'</td><td><code>'+esc(r.address)+'</code></td></tr>').join('');
+  $('source-table').innerHTML='<table class="pool-table"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>';
+}
+function panels(container,prefix,fields,colors){$(container).innerHTML=fields.map((f,i)=>'<article id="'+prefix+i+'-panel" class="detail-panel"><h3 id="'+prefix+i+'-title" style="color:'+colors[i]+'">'+titles[f]+'</h3><div id="'+prefix+i+'" class="detail-plot"></div><div id="'+prefix+i+'-values" class="detail-values"></div></article>').join('');}
+panels('quality-grid','q',qualityFields,C);panels('strategy-grid','s',strategyFields,strategyColors);
+$('quality-legend').innerHTML=qualityFields.map((f,i)=>'<span><span class="swatch" style="--color:'+C[i]+'"></span> '+titles[f]+'</span>').join('');
+for(const f of [...new Set(D.sources.map(r=>r.fee_bps))].sort((a,b)=>a-b))$('fee').add(new Option(fmt(f/10000,2)+'%',f));
+for(const v of D.settings.tvl_grid)$('tvl').add(new Option(fmt(v/1e6,0)+' млн USD',v));
+for(const t of D.settings.taus)$('tau').add(new Option('τ = '+t,t));
+$('tau').value=String(D.settings.taus.includes(20)?20:D.settings.taus[0]);
+function refresh(){quality();strategy();jumps();}
+for(const id of ['asset','fee','tvl','scope','tau','show-paths','all-taus','jump-log'])$(id).addEventListener('change',()=>{if(['scope','tau','show-paths','all-taus'].includes(id))strategy();else if(id==='jump-log')jumps();else refresh();});
+for(const button of document.querySelectorAll('[data-tab]'))button.addEventListener('click',()=>{for(const other of document.querySelectorAll('[data-tab]'))other.setAttribute('aria-selected',String(other===button));for(const id of ['quality','strategy','jumps','sources'])$(id).hidden=id!==button.dataset.tab;$('tvl').disabled=['jumps','sources'].includes(button.dataset.tab);window.dispatchEvent(new Event('resize'));});
+sources();refresh();
+window.chartbook={data:D,quality,strategy,jumps,sources,refresh};
+})();
+</script>
+</body>
+</html>
