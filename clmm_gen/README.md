@@ -8,10 +8,10 @@
 
 ```bash
 python -m pip install -e ".[notebook]"
-jupyter lab clm_gen/notebooks/pipeline.ipynb
+jupyter lab clmm_gen/notebooks/pipeline.ipynb
 ```
 
-В `data` нужны две CSV-выгрузки: `dex_pool_hour_data_raw.csv` с часовыми данными и `dex_uni_pool_registry.csv` с фиксированным TVL каждого источника. Десять выбранных пулов и порядок их токенов заданы в `market_data.py`. Начальная история до первого положительного объёма отрезается до разбиения на части.
+В `data` нужны две CSV-выгрузки: `dex_pool_hour_data_raw.csv` с часовыми данными и `dex_uni_pool_registry.csv` с фиксированным TVL каждого источника. Десять выбранных пулов и порядок их токенов заданы в [src/market_data.py](src/market_data.py). Начальная история до первого положительного объёма отрезается до разбиения на части.
 
 ## Ноутбуки
 

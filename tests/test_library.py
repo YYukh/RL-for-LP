@@ -196,7 +196,7 @@ def test_range_coverage_uses_bounds_before_reset():
 def test_external_feature_cache_adds_selected_history_without_recomputing_paths(tmp_path, monkeypatch):
     import features
 
-    generator = tmp_path / 'clm_gen'
+    generator = tmp_path / 'clmm_gen'
     small_generator(generator)
     cache = tmp_path / 'external' / 'features'
     assert rl.prepare_features(generator, cache, fee_tiers=[100], workers=1) == cache.resolve()

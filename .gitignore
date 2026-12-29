@@ -9,6 +9,6 @@ __pycache__/
 build/
 dist/
 
-clm_gen/data/*.csv
+clmm_gen/data/*.csv
 .ipynb_checkpoints/
 .env

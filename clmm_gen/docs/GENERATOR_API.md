@@ -5,8 +5,8 @@
 ## Настройки и данные
 
 ```python
-from clm_gen import generator as gen, market_data, pipeline, chartbook, tau_backtest
-from clm_gen.market_data import fixed_tvl_history
+from clmm_gen import generator as gen, market_data, pipeline, chartbook, tau_backtest
+from clmm_gen.market_data import fixed_tvl_history
 
 config = gen.settings(paths=100_000, dataset_steps=8760, workers=8)
 selections = [pool for pool in market_data.POOLS if pool[0] in SELECTED_CODES]
