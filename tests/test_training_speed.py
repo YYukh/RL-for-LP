@@ -1,10 +1,6 @@
 """Optimizations preserve data, SB3 updates and deterministic policies."""
 
-from pathlib import Path
 import json
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 import numpy as np
 import pandas as pd
@@ -12,12 +8,12 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import torch
 
-from markets import stamp
-from agents import ALGORITHMS
-from parallel import run_groups
-from _compiled_env import environment
-from lp_env import LPEnv
-import parallel
+from clmm_rl.markets import stamp
+from clmm_rl.agents import ALGORITHMS
+from clmm_rl.parallel import run_groups
+from clmm_rl._compiled_env import environment
+from clmm_rl.lp_env import LPEnv
+from clmm_rl import parallel
 
 
 def test_notebook_progress_updates_one_output_without_widgets(monkeypatch):

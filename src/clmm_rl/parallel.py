@@ -123,15 +123,15 @@ class ProgressFactory:
 
 
 def _run(arguments):
-    from experiment import run
+    from clmm_rl.experiment import run
     generator, settings, job, queue, group = arguments
     return run(generator, **(settings | job), progress_factory=ProgressFactory(queue, group))
 
 
 def run_groups(generator, jobs, *, workers=3, **settings):
     """Each group has its own output, RNG, model and optimizer; SB3 stays unchanged."""
-    from experiment import run
-    import features
+    from clmm_rl.experiment import run
+    from clmm_rl import features
     jobs = list(jobs)
     if not jobs:
         return []
@@ -148,7 +148,7 @@ def run_groups(generator, jobs, *, workers=3, **settings):
         groups = ((job['asset'], job['fee_tier']) for job in jobs)
         features.prepare_groups(generator, groups, folder, options=settings.get('feature_options'),
                                 workers=settings.get('feature_workers', 4), verbose=settings.get('verbose', True))
-    from _compiled_env import environment
+    from clmm_rl._compiled_env import environment
     environment()  # Compile once before spawning, avoiding concurrent builds.
     ctx = multiprocessing.get_context('spawn')
     bars = progress_bars([f"{j['asset']} · {j['fee_tier'] / 10000:g}% · waiting" for j in jobs])

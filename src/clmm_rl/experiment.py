@@ -15,12 +15,12 @@ from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 from tqdm import tqdm
 
-from lp_env import LPEnv, OBSERVATIONS, aggregate_weights, DEFAULT_DRAWDOWN_WEIGHT, DEFAULT_WIN_SCORE_WEIGHT
-from markets import context, SavedMarkets, HistoricalMarkets, stamp
-from fractal_adapter import UniswapV3LPEntity
-from agents import ALGORITHMS, training_vector, remaining_environments
-from _compiled_env import environment as compiled_environment
-import features
+from clmm_rl.lp_env import LPEnv, OBSERVATIONS, aggregate_weights, DEFAULT_DRAWDOWN_WEIGHT, DEFAULT_WIN_SCORE_WEIGHT
+from clmm_rl.markets import context, SavedMarkets, HistoricalMarkets, stamp
+from clmm_rl.fractal_adapter import UniswapV3LPEntity
+from clmm_rl.agents import ALGORITHMS, training_vector, remaining_environments
+from clmm_rl._compiled_env import environment as compiled_environment
+from clmm_rl import features
 
 
 def signature(*values):
@@ -93,7 +93,7 @@ class TrainingProgress(BaseCallback):
     def _on_training_start(self):
         if not hasattr(self, 'bar'):
             self.started = time.perf_counter()
-            from parallel import progress_bars
+            from clmm_rl.parallel import progress_bars
             self.bar = (self.progress_factory(self.label, self.progress['total']) if self.progress_factory else
                         progress_bars([self.label], total=self.progress['total'])[0])
 
@@ -307,7 +307,7 @@ def evaluate_benchmark(markets, pool, common, label, compute_metrics=True, show_
         return evaluate(markets, pool, settings, label, compute_metrics=compute_metrics,
                         show_progress=show_progress)
     risky_share = {'hodl': 0.5, 'buy_and_hold': 1.0}[label]
-    from fractal_adapter import FractalLP
+    from clmm_rl.fractal_adapter import FractalLP
     balance = common['initial_balance']
     fee = FractalLP(pool, balance, common.get('costs')).entity.effective_fee_rate
     records, curves = [], []
@@ -366,7 +366,7 @@ def training_inputs(config, label, generation_key, path_ids, steps, native_hash)
         result['n_steps'] = int(options.get('n_steps', 16))
     if config.get('observation_normalization', 'running') != 'running':
         result['observation_normalization'] = dict(mode=config['observation_normalization'],
-            code=sha256((Path(__file__).parent / 'clmm_rl/normalization.py').read_bytes()).hexdigest())
+            code=sha256((Path(__file__).with_name('normalization.py')).read_bytes()).hexdigest())
     if config.get('early_stop_patience') is not None:
         result['early_stopping'] = dict(window=int(config.get('reward_window', 100)),
                                        patience=int(config['early_stop_patience']),

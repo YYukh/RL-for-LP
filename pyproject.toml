@@ -20,10 +20,8 @@ notebook = ["jupyterlab>=4", "nbformat>=5.10", "ipywidgets>=8"]
 
 [tool.setuptools]
 include-package-data = false
-package-dir = {"" = "src", clmm_gen = "clmm_gen/src"}
-packages = ["clmm_rl", "clmm_gen"]
-py-modules = ["agents", "experiment", "features", "fractal_adapter",
- "lp_env", "markets", "parallel", "_compiled_env"]
+package-dir = {"" = "src", clmm_gen = "clmm_gen/src", experiment = "compat/experiment"}
+packages = ["clmm_rl", "clmm_gen", "experiment"]
 
 [tool.setuptools.package-data]
 clmm_rl = ["*.html"]
@@ -31,6 +29,7 @@ clmm_gen = ["chartbook.html", "numerics.pyx", "numerics.pyxbld"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src", "compat"]
 norecursedirs = ["archive", "output", ".cache"]
 
 # Use a path-based editable install so the outer clmm_gen directory cannot shadow the package.

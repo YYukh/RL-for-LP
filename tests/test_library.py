@@ -1,19 +1,15 @@
 """Public API, complete cache reuse."""
 
-from pathlib import Path
 import json
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 import pandas as pd
 import pytest
 import torch
 
 import clmm_rl as rl
-import experiment
-from agents import OpeningDQN
-from markets import stamp
+from clmm_rl import experiment
+from clmm_rl.agents import OpeningDQN
+from clmm_rl.markets import stamp
 from test_training_speed import small_generator
 
 
@@ -194,7 +190,7 @@ def test_range_coverage_uses_bounds_before_reset():
 
 
 def test_external_feature_cache_adds_selected_history_without_recomputing_paths(tmp_path, monkeypatch):
-    import features
+    from clmm_rl import features
 
     generator = tmp_path / 'clmm_gen'
     small_generator(generator)

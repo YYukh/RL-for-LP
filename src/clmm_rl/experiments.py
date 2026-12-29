@@ -5,10 +5,10 @@ import json
 
 import pandas as pd
 
-from agents import ALGORITHMS
-from parallel import run_groups
+from clmm_rl.agents import ALGORITHMS
+from clmm_rl.parallel import run_groups
 from .results import Results
-from experiment import algorithm_defaults
+from clmm_rl.experiment import algorithm_defaults
 
 
 def _available_groups(generator, assets, fee_tiers):
@@ -25,7 +25,7 @@ def _available_groups(generator, assets, fee_tiers):
 
 def prepare_features(generator, cache, *, assets=None, fee_tiers=None, workers=4, options=None):
     """Reuse a feature directory in place and fill missing synthetic shards and pool histories."""
-    from features import prepare_groups
+    from clmm_rl.features import prepare_groups
 
     generator, cache = Path(generator), Path(cache).expanduser().resolve()
     groups = _available_groups(generator, assets, fee_tiers)

@@ -1,20 +1,16 @@
 """The actual constructors receive library defaults rather than project presets."""
 
-from pathlib import Path
 from functools import wraps
 import inspect
-import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 
 import numpy as np
 import pandas as pd
 import pytest
 from stable_baselines3 import DQN
 from sb3_contrib import MaskablePPO
-from agents import ALGORITHMS
+from clmm_rl.agents import ALGORITHMS
 from test_environment import market
-import experiment
-
+from clmm_rl import experiment
 
 @pytest.mark.parametrize('name',['DQN','PPO'])
 def test_training_constructor_uses_library_defaults_except_capital_discount(name,tmp_path,monkeypatch):

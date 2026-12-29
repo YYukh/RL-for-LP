@@ -1,17 +1,14 @@
 """Clocks and missing bits keep their units, including after vector shrink/save/load."""
 
-from pathlib import Path
 import json
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 import numpy as np
 import pandas as pd
 from stable_baselines3.common.vec_env import VecNormalize
 
 from clmm_rl.normalization import StructuredNormalize
-from agents import training_vector
-from _compiled_env import environment
+from clmm_rl.agents import training_vector
+from clmm_rl._compiled_env import environment
 from test_environment import market
 
 
@@ -40,7 +37,7 @@ def test_known_clocks_and_flags_are_not_scaled_by_policy_visitation():
 
 
 def test_structured_training_shrink_serialization_and_cache(tmp_path, monkeypatch):
-    import experiment
+    from clmm_rl import experiment
     from test_training_speed import small_generator
     gen = tmp_path / 'generator'; small_generator(gen)
     output = tmp_path / 'structured'
@@ -83,12 +80,12 @@ def test_normalization_does_not_change_market_rewards_or_account():
 
 
 def test_real_history_cannot_change_training__weights(tmp_path, monkeypatch):
-    import experiment
+    from clmm_rl import experiment
     import torch
-    from agents import ALGORITHMS
-    from markets import SavedMarkets
+    from clmm_rl.agents import ALGORITHMS
+    from clmm_rl.markets import SavedMarkets
     from test_training_speed import small_generator
-    from markets import stamp
+    from clmm_rl.markets import stamp
     train = experiment.train
     def checked(*args,**kwargs):
         assert isinstance(args[1],SavedMarkets)

@@ -1,7 +1,4 @@
-from pathlib import Path
 from types import SimpleNamespace
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 import json
 import numpy as np
@@ -10,7 +7,7 @@ import pytest
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-import experiment
+from clmm_rl import experiment
 from clmm_rl.results import load
 
 

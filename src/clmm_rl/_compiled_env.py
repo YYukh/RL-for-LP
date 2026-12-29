@@ -8,8 +8,8 @@ import sys
 from math import log
 import numpy as np
 
-from features import POLICY_NAMES
-from lp_env import LPEnv, OBSERVATIONS
+from clmm_rl.features import POLICY_NAMES
+from clmm_rl.lp_env import LPEnv, OBSERVATIONS
 
 
 def _observation(self):
@@ -46,7 +46,9 @@ def _load(signature):
         name = 'clmm_rl_env_' + signature
         if name not in sys.modules:
             source = Path(__file__).with_name('lp_env.py')
-            cache = source.parents[1] / '.cache/cython'
+            root = source.resolve().parents[2]
+            cache = (root / '.cache' if (root / 'pyproject.toml').is_file()
+                     else Path.home() / '.cache' / 'clmm_rl') / 'cython'
             sources = cache / 'sources'
             sources.mkdir(parents=True, exist_ok=True)
             compiled_source = sources / f'{name}.py'

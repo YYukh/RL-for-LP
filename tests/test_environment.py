@@ -1,16 +1,11 @@
-from pathlib import Path
 from types import SimpleNamespace
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from lp_env import LPEnv, OBSERVATIONS
-from fractal_adapter import FractalLP, reset_actions, UniswapV3LPEntity
-
+from clmm_rl.lp_env import LPEnv, OBSERVATIONS
+from clmm_rl.fractal_adapter import FractalLP, reset_actions, UniswapV3LPEntity
 
 class FixtureMarkets(SimpleNamespace):
     def __len__(self):
@@ -204,7 +199,7 @@ def test_start_is_cash_and_first_action_opens_without_reset():
 def test_dqn_masks_initial_hold_in_greedy_exploration_and_warmup():
     import torch
     from stable_baselines3 import DQN
-    from agents import OpeningDQN
+    from clmm_rl.agents import OpeningDQN
     e = env(np.full(30, 100.), decision_every=1)
     model = OpeningDQN('MlpPolicy', e, seed=42, buffer_size=100, learning_starts=10)
     assert OpeningDQN.train is DQN.train

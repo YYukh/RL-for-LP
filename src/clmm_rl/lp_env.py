@@ -6,8 +6,8 @@ import gymnasium as gym
 from gymnasium import spaces
 import numpy as np
 
-from fractal_adapter import FractalLP, reset_actions
-from features import POLICY_NAMES
+from clmm_rl.fractal_adapter import FractalLP, reset_actions
+from clmm_rl.features import POLICY_NAMES
 
 FIELDS = ['price', 'liquidity', 'volume', 'fees']
 OBSERVATIONS = ['from_lower', 'to_upper', 'since_reset', 'events_left', 'until_planned', 'tau',

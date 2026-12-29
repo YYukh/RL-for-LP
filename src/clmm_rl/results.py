@@ -6,9 +6,9 @@ import json
 import numpy as np
 import pandas as pd
 
-from fractal_adapter import reset_actions
-from lp_env import LPEnv
-from markets import HistoricalMarkets, context, stamp
+from clmm_rl.fractal_adapter import reset_actions
+from clmm_rl.lp_env import LPEnv
+from clmm_rl.markets import HistoricalMarkets, context, stamp
 from . import chartbook
 
 

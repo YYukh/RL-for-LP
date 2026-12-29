@@ -1,16 +1,10 @@
-from pathlib import Path
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-
 import numpy as np
 import pandas as pd
 import pytest
 
-from _compiled_env import environment
-from lp_env import LPEnv, OBSERVATIONS
+from clmm_rl._compiled_env import environment
+from clmm_rl.lp_env import LPEnv, OBSERVATIONS
 from test_environment import market
-
 
 @pytest.mark.parametrize('decimals,fee', [(18, 100), (18, 500), (18, 3000), (8, 500), (8, 3000)])
 def test_account_features_match_native_account_and_fee_share(decimals, fee):

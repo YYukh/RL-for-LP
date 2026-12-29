@@ -1,12 +1,8 @@
-from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-
 import numpy as np
 import pandas as pd
 import pytest
-from markets import HistoricalMarkets, HISTORY_END
-from experiment import path_metrics
+from clmm_rl.markets import HistoricalMarkets, HISTORY_END
+from clmm_rl.experiment import path_metrics
 
 
 def history_context():

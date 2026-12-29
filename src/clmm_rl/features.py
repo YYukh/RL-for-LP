@@ -15,7 +15,7 @@ from scipy.ndimage import maximum_filter1d, minimum_filter1d
 from scipy.signal import lfilter
 from tqdm import tqdm
 
-from markets import stamp, FIELDS, Shards
+from clmm_rl.markets import HistoricalMarkets, stamp, FIELDS, Shards
 
 DEFAULTS = dict(window=24, short_window=4, long_window=168, rsi_window=14)
 # Change this for new formulas or missing-value rules, not for faster execution.
@@ -306,7 +306,7 @@ def prepare(ctx, folder, *, workers=4, options=None, synthetic=True, use_cache=T
             save_json(manifest_file, manifest)
         if not pending and verbose:
             print(f'Market features: cached {total:,} paths')
-    real = __import__('markets').HistoricalMarkets(ctx)
+    real = HistoricalMarkets(ctx)
     destination = folder / 'history'
     destination.mkdir(exist_ok=True)
     for i, source in enumerate(real.sources):
@@ -326,7 +326,7 @@ def prepare(ctx, folder, *, workers=4, options=None, synthetic=True, use_cache=T
 
 
 def prepare_groups(generator, groups, folder, *, workers=4, options=None, verbose=True):
-    from markets import context
+    from clmm_rl.markets import context
 
     for index, (asset, fee_bps) in enumerate(groups):
         prepare(context(generator, asset, fee_bps), folder, workers=workers, options=options,

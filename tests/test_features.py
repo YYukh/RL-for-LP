@@ -1,7 +1,3 @@
-from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -10,10 +6,10 @@ import warnings
 import json
 import pytest
 
-import features
-from lp_env import LPEnv
-from markets import SavedMarkets, HistoricalMarkets, FIELDS
-from experiment import evaluate_benchmark
+from clmm_rl import features
+from clmm_rl.lp_env import LPEnv
+from clmm_rl.markets import SavedMarkets, HistoricalMarkets, FIELDS
+from clmm_rl.experiment import evaluate_benchmark
 
 
 def sample(rows=400):
