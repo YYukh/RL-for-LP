@@ -17,6 +17,17 @@ class OpeningDQN(DQN):
     valid. The ordinary SB3 Bellman target needs no extra masking.
     """
 
+    def _excluded_save_params(self):
+        return [*super()._excluded_save_params(), "exploration_schedule"]
+
+    @classmethod
+    def load(cls, path, env=None, device="auto", custom_objects=None,
+             print_system_info=False, force_reset=True, **kwargs):
+        # SB3 rebuilds this schedule in _setup_model. Older archives stored a
+        # training callback here that references the original module name.
+        replacements = {"exploration_schedule": None, **(custom_objects or {})}
+        return super().load(path, env, device, replacements, print_system_info, force_reset, **kwargs)
+
     def predict(self, observation, state=None, episode_start=None, deterministic=False, action_masks=None):
         if action_masks is None:
             raise ValueError('Pass LPEnv.action_masks() when predicting an action.')
