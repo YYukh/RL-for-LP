@@ -129,7 +129,7 @@ def _run(arguments):
 
 
 def run_groups(generator, jobs, *, workers=3, **settings):
-    """Each group has its own output, RNG, model and optimizer; SB3 stays unchanged."""
+    """Run asset/fee groups with separate outputs, random generators, models and optimizers."""
     from clmm_rl.experiment import run
     from clmm_rl import features
     jobs = list(jobs)

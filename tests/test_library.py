@@ -206,3 +206,12 @@ def test_external_feature_cache_adds_selected_history_without_recomputing_paths(
     rl.prepare_features(generator, cache, fee_tiers=[100, 500], workers=1)
     assert stamp(cache / 'history/E1.npy') == first_history
     assert (cache / 'history/E2.npy').is_file()
+
+
+def test_missing_generator_data_explains_how_to_prepare_it(tmp_path):
+    generator = tmp_path / 'clmm_gen'
+    (generator / 'output').mkdir(parents=True)
+    (generator / 'output/chartbook.html').write_text('<html></html>')
+    for operation in (rl.plan, rl.prepare_features):
+        with pytest.raises(FileNotFoundError, match='pipeline.generate'):
+            operation(generator, tmp_path / 'output')

@@ -12,7 +12,15 @@ from clmm_rl.experiment import algorithm_defaults
 
 
 def _available_groups(generator, assets, fee_tiers):
-    frame = pd.read_parquet(generator / 'output/scenarios.parquet', columns=['asset', 'fee_bps'])
+    folder = generator / 'output'
+    required = ('manifest.json', 'history.parquet', 'scenarios.parquet')
+    missing = [name for name in required if not (folder / name).is_file()]
+    if missing:
+        raise FileNotFoundError(
+            f'В {folder} нет рыночных данных: {", ".join(missing)}. '
+            'Выполните clmm_gen/notebooks/pipeline.ipynb до pipeline.generate(OUTPUT) '
+            'или перенесите готовую папку clmm_gen/output вместе с trajectories/.')
+    frame = pd.read_parquet(folder / 'scenarios.parquet', columns=['asset', 'fee_bps'])
     groups = frame.groupby(['asset', 'fee_bps']).size().rename('available_paths').reset_index()
     if assets is not None:
         groups = groups.loc[groups.asset.isin([str(a).upper() for a in assets])]
